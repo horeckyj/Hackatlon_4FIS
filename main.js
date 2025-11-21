@@ -4,8 +4,8 @@ import { places } from './data.js';
 // Initialize Map
 const map = L.map('map').setView([50.0755, 14.4378], 13); // Prague center
 
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
 }).addTo(map);
 
 // Custom Icon
@@ -44,15 +44,40 @@ function renderPlaces(placesToRender) {
 
     placesToRender.forEach(place => {
         // Add Marker
+        const popupContent = `
+            <div class="custom-popup">
+                <img src="${place.image}" alt="${place.name}" class="popup-image">
+                <div class="popup-info">
+                    <div class="category">${place.category}</div>
+                    <h3>${place.name}</h3>
+                    <div class="place-rating">★ ${place.rating}</div>
+                </div>
+            </div>
+        `;
+
         const marker = L.marker([place.lat, place.lng], { icon: customIcon })
             .addTo(map)
-            .bindPopup(`<b>${place.name}</b><br>${place.category}`);
+            .bindPopup(popupContent);
+
+        // Marker Click Event - Highlight Card
+        marker.on('click', () => {
+            // Remove highlight from all cards
+            document.querySelectorAll('.place-card').forEach(c => c.classList.remove('highlighted'));
+
+            // Find and highlight target card
+            const targetCard = document.querySelector(`.place-card[data-id="${place.id}"]`);
+            if (targetCard) {
+                targetCard.classList.add('highlighted');
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
 
         markers.push(marker);
 
         // Add List Item
         const card = document.createElement('div');
         card.className = 'place-card';
+        card.dataset.id = place.id;
         card.innerHTML = `
             <img src="${place.image}" alt="${place.name}" class="place-image">
             <div class="place-info">
@@ -67,6 +92,10 @@ function renderPlaces(placesToRender) {
         card.addEventListener('click', () => {
             map.flyTo([place.lat, place.lng], 16);
             marker.openPopup();
+
+            // Also highlight this card
+            document.querySelectorAll('.place-card').forEach(c => c.classList.remove('highlighted'));
+            card.classList.add('highlighted');
         });
 
         placesList.appendChild(card);
