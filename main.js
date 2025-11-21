@@ -27,6 +27,12 @@ let markers = [];
 const placesList = document.getElementById('places-list');
 const filterButtons = document.querySelectorAll('.filter-btn');
 const searchInput = document.getElementById('search-input');
+const filterWifi = document.getElementById('filter-wifi');
+const filterQuiet = document.getElementById('filter-quiet');
+const filterOutlets = document.getElementById('filter-outlets');
+const filterGroup = document.getElementById('filter-group');
+const distanceRange = document.getElementById('distance-range');
+const distanceValue = document.getElementById('distance-value');
 
 // Functions
 function renderPlaces(placesToRender) {
@@ -74,7 +80,14 @@ function filterPlaces() {
         const matchesCategory = currentCategory === 'all' || place.category === currentCategory;
         const matchesSearch = place.name.toLowerCase().includes(searchTerm) ||
             place.description.toLowerCase().includes(searchTerm);
-        return matchesCategory && matchesSearch;
+
+        const matchesWifi = !filterWifi.checked || place.wifi;
+        const matchesQuiet = !filterQuiet.checked || place.quiet;
+        const matchesOutlets = !filterOutlets.checked || place.outlets;
+        const matchesGroup = !filterGroup.checked || place.group;
+        const matchesDistance = place.distance <= parseFloat(distanceRange.value);
+
+        return matchesCategory && matchesSearch && matchesWifi && matchesQuiet && matchesOutlets && matchesGroup && matchesDistance;
     });
 
     renderPlaces(filtered);
@@ -94,6 +107,16 @@ filterButtons.forEach(btn => {
 });
 
 searchInput.addEventListener('input', filterPlaces);
+
+// Advanced Filters Event Listeners
+[filterWifi, filterQuiet, filterOutlets, filterGroup].forEach(filter => {
+    filter.addEventListener('change', filterPlaces);
+});
+
+distanceRange.addEventListener('input', (e) => {
+    distanceValue.textContent = `${e.target.value} km`;
+    filterPlaces();
+});
 
 // Initial Render
 renderPlaces(places);
