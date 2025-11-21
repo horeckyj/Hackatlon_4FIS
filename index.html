@@ -5,15 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StudySpot - Najdi si místo na učení</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="assets/img/logo_transparent.png" type="image/png">
 </head>
 
 <body>
     <header class="app-header">
         <div class="logo">
-            <span class="icon">🎓</span>
+            <img src="assets/img/logo_transparent.png" alt="StudySpot Logo" class="header-logo">
             <h1>StudySpot</h1>
         </div>
         <div class="search-bar">
@@ -30,33 +32,33 @@
             <div class="advanced-filters">
                 <div class="filters-header">
                     <span class="icon">⚡</span>
-                    <h3>Advanced Filters</h3>
+                    <h3>Pokročilé filtry</h3>
                 </div>
                 <div class="filters-grid">
                     <label class="checkbox-container">
                         <input type="checkbox" id="filter-wifi">
                         <span class="checkmark"></span>
-                        Fast WiFi
+                        Rychlá WiFi
                     </label>
                     <label class="checkbox-container">
                         <input type="checkbox" id="filter-quiet">
                         <span class="checkmark"></span>
-                        Quiet Atmosphere
+                        Tichá atmosféra
                     </label>
                     <label class="checkbox-container">
                         <input type="checkbox" id="filter-outlets">
                         <span class="checkmark"></span>
-                        Electrical Outlets
+                        Zásuvky
                     </label>
                     <label class="checkbox-container">
                         <input type="checkbox" id="filter-group">
                         <span class="checkmark"></span>
-                        Group Friendly
+                        Vhodné pro skupiny
                     </label>
                 </div>
                 <div class="distance-filter">
                     <div class="distance-header">
-                        <span>Distance</span>
+                        <span>Vzdálenost</span>
                     </div>
                     <input type="range" min="0" max="10" value="5" class="slider" id="distance-range">
                     <div class="distance-labels">
@@ -90,10 +92,57 @@
         <div class="copyright">
             &copy; 2025 by Vlci <span class="wolf-icon">🐺</span>
         </div>
-        <img src="logo-4fis.png" alt="4FIS Logo" class="footer-logo">
+        <a href="https://4fis.cz/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/img/logo-4fis.png" alt="4FIS Logo" class="footer-logo">
+        </a>
     </footer>
 
-    <script type="module" src="main.js"></script>
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h2>Vítejte zpět!</h2>
+                <p>Přihlaste se a najděte ta nejlepší místa na učení.</p>
+            </div>
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="email">Email / Uživatelské jméno</label>
+                    <input type="text" id="email" placeholder="Zadejte email nebo jméno">
+                </div>
+                <div class="form-group">
+                    <label for="password">Heslo</label>
+                    <div class="password-input">
+                        <input type="password" id="password" placeholder="Zadejte heslo">
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <a href="#" class="forgot-password">Zapomněli jste heslo?</a>
+                </div>
+                <button type="submit" class="btn-login">Přihlásit se</button>
+            </form>
+            <div class="divider">
+                <span>NEBO</span>
+            </div>
+            <div class="social-login">
+                <button class="btn-social google">
+                    <i class="fab fa-google"></i> Pokračovat přes Google
+                </button>
+                <button class="btn-social university">
+                    <i class="fas fa-university"></i> Přihlásit školním účtem
+                </button>
+            </div>
+            <div class="modal-footer">
+                <p>Nemáte účet? <a href="#" class="signup-link">Registrovat se</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
 </body>
 
 </html>
