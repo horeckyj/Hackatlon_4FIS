@@ -1,0 +1,99 @@
+import L from 'leaflet';
+import { places } from './data.js';
+
+// Initialize Map
+const map = L.map('map').setView([50.0755, 14.4378], 13); // Prague center
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+// Custom Icon
+const customIcon = L.icon({
+    iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+    iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41]
+});
+
+// State
+let currentCategory = 'all';
+let markers = [];
+
+// DOM Elements
+const placesList = document.getElementById('places-list');
+const filterButtons = document.querySelectorAll('.filter-btn');
+const searchInput = document.getElementById('search-input');
+
+// Functions
+function renderPlaces(placesToRender) {
+    placesList.innerHTML = '';
+
+    // Clear existing markers
+    markers.forEach(marker => map.removeLayer(marker));
+    markers = [];
+
+    placesToRender.forEach(place => {
+        // Add Marker
+        const marker = L.marker([place.lat, place.lng], { icon: customIcon })
+            .addTo(map)
+            .bindPopup(`<b>${place.name}</b><br>${place.category}`);
+
+        markers.push(marker);
+
+        // Add List Item
+        const card = document.createElement('div');
+        card.className = 'place-card';
+        card.innerHTML = `
+            <img src="${place.image}" alt="${place.name}" class="place-image">
+            <div class="place-info">
+                <div class="place-category">${place.category}</div>
+                <h3 class="place-title">${place.name}</h3>
+                <div class="place-rating">★ ${place.rating}</div>
+                <p>${place.description}</p>
+            </div>
+        `;
+
+        // Click event to fly to location
+        card.addEventListener('click', () => {
+            map.flyTo([place.lat, place.lng], 16);
+            marker.openPopup();
+        });
+
+        placesList.appendChild(card);
+    });
+}
+
+function filterPlaces() {
+    const searchTerm = searchInput.value.toLowerCase();
+
+    const filtered = places.filter(place => {
+        const matchesCategory = currentCategory === 'all' || place.category === currentCategory;
+        const matchesSearch = place.name.toLowerCase().includes(searchTerm) ||
+            place.description.toLowerCase().includes(searchTerm);
+        return matchesCategory && matchesSearch;
+    });
+
+    renderPlaces(filtered);
+}
+
+// Event Listeners
+filterButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        // Update active state
+        filterButtons.forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+
+        // Update filter
+        currentCategory = e.target.dataset.category;
+        filterPlaces();
+    });
+});
+
+searchInput.addEventListener('input', filterPlaces);
+
+// Initial Render
+renderPlaces(places);

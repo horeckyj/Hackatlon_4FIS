@@ -1,0 +1,27 @@
+{
+  "name": "hackatlon_4fis",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/horeckyj/Hackatlon_4FIS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/horeckyj/Hackatlon_4FIS/issues"
+  },
+  "homepage": "https://github.com/horeckyj/Hackatlon_4FIS#readme",
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "vite": "^7.2.4"
+  }
+}
