@@ -81,15 +81,7 @@ function renderPlaces(placesToRender) {
                     <h3>${place.name}</h3>
                     <div class="place-rating">★ ${place.study_score}</div>
                     <p style="font-size: 0.85rem; color: #ccc; margin: 4px 0;">${place.address}</p>
-                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #aaa; margin: 8px 0;">
-                        <span>${priceSymbols}</span>
-                        <span>🔊 ${noiseText}</span>
-                    </div>
-                    <p style="font-size: 0.85rem; color: #aaa;">🕒 ${place.opening_hours}</p>
-                    <a href="${place.website}" target="_blank" class="popup-website-btn">
-                        <i class="fas fa-globe"></i> Web
-                    </a>
-                    <div class="tags">${tagsHtml}</div>
+        
                 </div>
             </div>
         `;
