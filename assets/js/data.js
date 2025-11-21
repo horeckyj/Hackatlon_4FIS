@@ -88,5 +88,44 @@ export const places = [
         website: "https://kavarnacohledajmeno.cz",
         description: "Industriální prostor s galerií a skvělou snídaní.",
         photo: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+        id: 6,
+        name: "CAFEDU",
+        type: "cafe",
+        lat: 50.078547222222,
+        lon: 14.432272777778,
+        address: "Škrétova 490/12, 120 00 Praha 2",
+        wifi: true,
+        sockets: 3,
+        noise_level: 2,
+        price_level: 2,
+        opening_hours: "Mon–Fri 07:30–22:00; Sat–Sun 09:00–21:00",
+        study_score: 4.5,
+        tags: ["wifi_strong", "student_friendly"],
+        website: "https://cafedu.cz",
+        description: "Study-oriented café near Wenceslas Square with a fun, hippie aesthetic. It offers a gorgeous view of the city, plenty of power sockets and stable Wi-Fi, making it a staple for Prague students. Reserving a seat or becoming a member grants access to its private study library.",
+        photo: "http://www.tripadvisor.com/LocationPhotoDirectLink-g274707-d8719932-i178468105-Cafedu-Prague_Bohemia.jpg"
+    },
+    {
+        id: 7,
+        name: "Cafe 11",
+        type: "cafe",
+        lat: 50.086841388889,
+        lon: 14.418349722222,
+        address: "Linhartská 134/2, 110 00 Praha 1",
+        wifi: true,
+        sockets: 2,
+        noise_level: 2,
+        price_level: 2,
+        opening_hours: "Mon–Fri 09:00–19:00; Sat–Sun 10:00–19:00",
+        study_score: 4.0,
+        tags: ["cozy", "family_run"],
+        website: "https://cafe11.cz",
+        description: "Family-run café with a pastel-coloured, cosy interior. It’s a quiet spot where friendly staff serve homemade cakes and coffee; ideal for spending a few hours studying or reading.",
+        photo: "http://www.tripadvisor.com/Restaurant_Review-g274707-d21243315-Reviews-Cafe_11-Prague_Bohemia.html#photo-138812345"
     }
+
+
+
 ];

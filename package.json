@@ -21,6 +21,10 @@
   },
   "homepage": "https://github.com/horeckyj/Hackatlon_4FIS#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
     "leaflet": "^1.9.4",
     "vite": "^7.2.4"
   }

@@ -22,6 +22,9 @@
             <input type="text" id="search-input" placeholder="Hledat podle místa, názvu...">
         </div>
         <div class="user-actions">
+            <button id="add-place-btn" class="btn-secondary" style="display: none; margin-right: 10px;">
+                <i class="fas fa-plus"></i> Přidat místo
+            </button>
             <button class="btn-primary">Přihlásit</button>
         </div>
     </header>
@@ -96,6 +99,63 @@
             <img src="assets/img/logo-4fis.png" alt="4FIS Logo" class="footer-logo">
         </a>
     </footer>
+
+    <!-- Add Place Modal -->
+    <div id="add-place-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-add-place">&times;</span>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h2>Přidat nové místo</h2>
+                <p>Podělte se o své oblíbené studijní místo.</p>
+            </div>
+            <form id="add-place-form" class="login-form">
+                <div class="form-group">
+                    <label for="place-name">Název místa</label>
+                    <input type="text" id="place-name" required placeholder="Např. Kavárna Slavia">
+                </div>
+                <div class="form-group">
+                    <label for="place-type">Typ</label>
+                    <select id="place-type" required
+                        style="width: 100%; padding: 12px; border-radius: 8px; background: #333; color: white; border: 1px solid #444;">
+                        <option value="Kavárna">Kavárna</option>
+                        <option value="Knihovna">Knihovna</option>
+                        <option value="Coworking">Coworking</option>
+                        <option value="Park">Park</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="place-desc">Popis</label>
+                    <textarea id="place-desc" rows="3" placeholder="Krátký popis místa..."
+                        style="width: 100%; padding: 12px; border-radius: 8px; background: #333; color: white; border: 1px solid #444;"></textarea>
+                </div>
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>WiFi</label>
+                        <select id="place-wifi"
+                            style="width: 100%; padding: 8px; border-radius: 6px; background: #333; color: white;">
+                            <option value="true">Ano</option>
+                            <option value="false">Ne</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Zásuvky</label>
+                        <select id="place-sockets"
+                            style="width: 100%; padding: 8px; border-radius: 6px; background: #333; color: white;">
+                            <option value="Hodně">Hodně</option>
+                            <option value="Málo">Málo</option>
+                            <option value="Nejsou">Nejsou</option>
+                        </select>
+                    </div>
+                </div>
+                <input type="hidden" id="place-lat">
+                <input type="hidden" id="place-lon">
+                <button type="submit" class="btn-login">Přidat místo</button>
+            </form>
+        </div>
+    </div>
 
     <!-- Login Modal -->
     <div id="login-modal" class="modal">
